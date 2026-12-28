@@ -148,11 +148,12 @@ const count=b=>songs.filter(s=>(!b||s.b&b)&&(!aud||s.a.some(i=>arts[i].d===(aud=
 tabs.forEach(([n,b])=>{const e=el('button','',n);e.append(el('small','',''));e.setAttribute('aria-pressed',b===0);
  e.onclick=()=>{if(role===b)return;role=b;[...$('roles').children].forEach(x=>x.setAttribute('aria-pressed',x===e));e.scrollIntoView({block:'nearest',inline:'nearest'});draw()};$('roles').append(e)});
 let tm;$('find').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{term=e.target.value;draw()},160)};
+const pol=document.permissionsPolicy||document.featurePolicy,AUTO=+(pol?pol.allowsFeature('autoplay'):self===top);
 function play(s,li,auto){
  [...$('list').querySelectorAll('[aria-current]')].forEach(x=>x.removeAttribute('aria-current'));li?.setAttribute('aria-current','true');
  const sc=$('screen'),yt=s.k.length===11;sc.className='screen'+(yt||!s.k?'':' sp');sc.style.backgroundImage=yt?`url(${img(s.k)})`:'';
  const f=el('iframe');f.title=s.t;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- f.src=yt?`https://www.youtube-nocookie.com/embed/${s.k}?autoplay=1&rel=0&playsinline=1&hl=cs`:`https://open.spotify.com/embed/track/${s.k}?theme=0`;
+ f.src=yt?`https://www.youtube-nocookie.com/embed/${s.k}?autoplay=${AUTO}&rel=0&playsinline=1&hl=cs`:`https://open.spotify.com/embed/track/${s.k}?theme=0`;
  sc.replaceChildren(...(s.k?[f]:[]));
  $('now').textContent=s.t;const m=$('meta');m.replaceChildren(`${s.a.map(i=>arts[i].n).join(', ')} · ${s.y} · Daniel Vrba: ${roleOf(s)}. `);
  if(s.k){const a=el('a','',yt?'Otevřít na YouTube':'Otevřít na Spotify');a.href=yt?'https://www.youtube.com/watch?v='+s.k:'https://open.spotify.com/track/'+s.k;a.target='_blank';a.rel='noopener';m.append(a)}}
