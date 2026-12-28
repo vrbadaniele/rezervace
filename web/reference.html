@@ -4,22 +4,23 @@
 <link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=DM+Sans:wght@700&family=Manrope:wght@400;600;700&display=swap">
 <style>
-:root{--bg:#142834;--panel:#16394a;--line:#2b5265;--ink:#fff;--soft:#b9cdd6;--gold:#f3b71b;--sky:#8bcfef;--rows:3;--card:210px;--gap:14px}
+:root{--bg:#142834;--panel:#16394a;--line:#2b5265;--ink:#fff;--soft:#b9cdd6;--gold:#f3b71b;--sky:#8bcfef;--rows:3;--card:210px;--gap:14px;--pad:max(20px,calc((100vw - 926px)/2))}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:transparent;color:var(--ink);font:400 16px/1.45 Manrope,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.app{position:relative;height:100%;max-width:1240px;margin:auto;padding:20px 20px 16px;display:flex;flex-direction:column;gap:16px}
+.app{position:relative;height:100%;padding:4px 0 8px;display:flex;flex-direction:column;gap:16px}
+.bar,.track{padding:0 var(--pad)}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
-.roles{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px}
+.roles{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:3px;margin:0 -3px}
 .roles::-webkit-scrollbar{display:none}
 .roles button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);color:var(--soft);font-weight:600;transition:background-color .2s,color .2s,border-color .2s}
 .roles button small{font-size:13px;font-weight:400;margin-left:6px;opacity:.8}
 .roles button:hover{border-color:var(--gold);color:#fff}
 .roles button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#142834}
-.find{flex:0 1 290px;min-height:44px;padding:0 14px;background:var(--panel);border:1px solid var(--line);font-size:16px}
+.find{flex:0 0 284px;min-height:44px;padding:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:0;font-size:16px}
 .find::placeholder{color:var(--soft)}
 .who{display:flex;align-items:center;color:var(--soft)}
 .who span{margin-right:12px}
@@ -27,10 +28,10 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .who button:hover{color:#fff}
 .who button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#142834}
 .lead{margin:0;color:var(--soft)}.lead b{color:#fff}
-.wall{flex:1;min-height:0;display:grid;grid-auto-flow:column dense;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-auto-columns:var(--card);gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;padding:3px;transition:opacity .18s}
+.wall{flex:1;min-height:0;display:grid;grid-auto-flow:column dense;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-auto-columns:var(--card);gap:var(--gap);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;padding:3px var(--pad);transition:opacity .18s}
 .wall::-webkit-scrollbar{display:none}
 .wall.swap{opacity:0}
-.card{position:relative;overflow:hidden;background:var(--panel);scroll-snap-align:start;scroll-margin-left:3px;contain:strict}
+.card{position:relative;overflow:hidden;background:var(--panel);scroll-snap-align:start;scroll-margin-left:var(--pad);contain:strict}
 .card.big{grid-row:span 2;grid-column:span 2}
 .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .35s;opacity:0;transform:scale(var(--z,1))}
 .card img.ok{opacity:1}
@@ -54,7 +55,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .seek::-moz-range-track{height:5px;background:linear-gradient(90deg,var(--sky) var(--p,0%),#4c6573 var(--p,0%))}
 .seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-5.5px;background:var(--gold);border-radius:50%}
 .seek::-moz-range-thumb{width:16px;height:16px;background:var(--gold);border:0;border-radius:50%}
-.stage{position:absolute;inset:0;z-index:5;padding:20px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px 28px;visibility:hidden;opacity:0;transform:translateY(26px);transition:opacity .28s,transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
+.stage{position:absolute;inset:0;z-index:5;padding:0 max(20px,calc((100vw - 1180px)/2));display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);grid-template-rows:auto minmax(0,1fr);gap:16px 28px;visibility:hidden;opacity:0;transform:translateY(26px);transition:opacity .28s,transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
 .app>:not(.stage){transition:opacity .22s}.app:has(.stage.on)>:not(.stage){opacity:0;pointer-events:none}
 .stage.on{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 .stage header{grid-column:1/-1;display:flex;align-items:center;gap:18px}
@@ -79,11 +80,11 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .list .off{color:var(--soft)}.list .off b{font-weight:600}
 @media(max-width:720px){
 :root{--card:min(43vw,190px);--gap:10px}
-.app{padding:12px 12px 8px;gap:10px}
-.bar{gap:10px}.who{width:100%}.who span{display:none}.who button{flex:1;text-align:center;margin-left:-1px}.lead{order:2}.app{gap:8px}.roles{margin:0 -12px;padding:3px 12px;width:calc(100% + 24px)}.find{flex:1 1 100%}
+:root{--pad:12px}.app{padding:4px 0 8px;gap:10px}
+.bar{gap:10px}.who{width:100%;order:2}.sub{gap:8px}.who span{display:none}.who button{flex:1;text-align:center;margin-left:-1px}.lead{order:3}.app{gap:8px}.roles{margin:0 -12px;padding:3px 12px;width:calc(100% + 24px);flex:none}.find{flex:1 1 100%}
 .lead{font-size:15px}
 .card .cap b{font-size:16px}.card.big .cap b{font-size:26px}
-.stage{padding:12px;display:flex;flex-direction:column;gap:12px}
+.stage{padding:4px 12px;display:flex;flex-direction:column;gap:12px}
 .stage header{gap:14px}.stage h2{font-size:24px}.view{align-self:stretch}
 .screen{margin:0 -12px}.screen.sp{height:152px}
 .now{margin-top:10px;font-size:19px}.side{flex:1}
@@ -91,8 +92,8 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style></head><body>
 <main class="app">
-<div class="bar"><div class="roles" id="roles" role="group" aria-label="Role Daniela Vrby"></div><input class="find" id="find" type="search" placeholder="Hledat interpreta nebo skladbu" aria-label="Hledat interpreta nebo skladbu"></div>
-<div class="bar sub"><p class="lead" id="lead" aria-live="polite"></p><div class="who" id="aud" role="group" aria-label="Pro koho"><span>Pro koho</span></div></div>
+<div class="bar"><div class="roles" id="roles" role="group" aria-label="Role Daniela Vrby"></div></div>
+<div class="bar sub"><p class="lead" id="lead" aria-live="polite"></p><input class="find" id="find" type="search" placeholder="Hledat interpreta nebo skladbu" aria-label="Hledat interpreta nebo skladbu"><div class="who" id="aud" role="group" aria-label="Pro koho"><span>Pro koho</span></div></div>
 <div class="wall" id="wall"></div>
 <div class="track"><button class="l" id="prev" aria-label="Předchozí interpreti"><i class="tri"></i></button><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Posun v interpretech"><button id="next" aria-label="Další interpreti"><i class="tri"></i></button></div>
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="who" inert>
@@ -132,7 +133,7 @@ function draw(now){const g=++gen,go=()=>{if(g!==gen)return;io.disconnect();
  L.forEach(([a,n],i)=>f.append(card(a,n,L.length<4||!q&&(i===0||i===5)&&L.length>8)));
  if(!L.length)f.append(el('p','none','Nic jsem nenašel. Zkuste jiné jméno nebo jinou roli.'));
  $('wall').replaceChildren(f);$('wall').scrollLeft=0;
- const lead=$('lead');lead.replaceChildren(el('b','',word(ids.size,'skladba','skladby','skladeb')),' · '+word(L.length,'interpret','interpreti','interpretů')+(innerWidth>720?'. Vyberte si, koho si pustíte.':''));
+ const lead=$('lead');lead.replaceChildren(el('b','',word(ids.size,'skladba','skladby','skladeb')),' · '+word(L.length,'interpret','interpreti','interpretů'));
  $('wall').classList.remove('swap');sync()};
  if(now)go();else{$('wall').classList.add('swap');setTimeout(go,170)}}
 function sync(){const w=$('wall'),m=w.scrollWidth-w.clientWidth,p=m>1?w.scrollLeft/m:0;$('seek').value=p*1000;$('seek').style.setProperty('--p',p*100+'%');$('prev').disabled=p<.002;$('next').disabled=m<=1||p>.998}
