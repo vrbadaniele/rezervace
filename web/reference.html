@@ -66,7 +66,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .screen.sp{aspect-ratio:auto;height:352px}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .now{margin:14px 0 0;font:700 22px/1.2 "DM Sans",sans-serif}
-.meta{margin:4px 0 0;color:var(--soft)}.meta a{color:var(--sky)}
+.meta{margin:4px 0 0;color:var(--soft)}.foot{margin:8px 0 0;font-size:13px;line-height:1.35;color:var(--soft)}.side .foot{margin:0;flex:none}.meta a{color:var(--sky)}
 .side{display:flex;flex-direction:column;min-height:0;gap:10px}
 .side .all{align-self:flex-start;min-height:44px;color:var(--sky);text-decoration:underline;text-underline-offset:4px}
 .list{list-style:none;margin:0;padding:0;overflow-y:auto;overscroll-behavior:contain;flex:1;min-height:0;scrollbar-color:#4c6573 transparent;scrollbar-width:thin}
@@ -79,6 +79,7 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 .list small{display:block;font-size:14px;color:var(--soft)}
 .list .off{color:var(--soft)}.list .off b{font-weight:600}
 @media(max-width:720px){
+#foot1{display:none}
 :root{--card:min(43vw,190px);--gap:10px}
 :root{--pad:12px}.app{padding:4px 0 8px;gap:10px}
 .bar{gap:10px}.who{width:100%;order:2}.sub{gap:8px}.who span{display:none}.who button{flex:1;text-align:center;margin-left:-1px}.lead{order:3}.app{gap:8px}.roles{margin:0 -12px;padding:3px 12px;width:calc(100% + 24px);flex:none}.find{flex:1 1 100%}
@@ -98,8 +99,8 @@ button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
 <div class="track"><button class="l" id="prev" aria-label="Předchozí interpreti"><i class="tri"></i></button><input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Posun v interpretech"><button id="next" aria-label="Další interpreti"><i class="tri"></i></button></div>
 <section class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="who" inert>
 <header><button class="back" id="back">Zpět</button><h2 id="who"></h2></header>
-<div class="view"><div class="screen" id="screen"></div><p class="now" id="now"></p><p class="meta" id="meta"></p></div>
-<div class="side"><button class="all" id="all" hidden></button><ul class="list" id="list"></ul></div>
+<div class="view"><div class="screen" id="screen"></div><p class="now" id="now"></p><p class="meta" id="meta"></p><p class="foot" id="foot1" hidden>*vytvořeno v rámci spolupráce v Rooftop Studios</p></div>
+<div class="side"><button class="all" id="all" hidden></button><ul class="list" id="list"></ul><p class="foot" id="foot2" hidden>*vytvořeno v rámci spolupráce v Rooftop Studios</p></div>
 </section>
 </main>
 <script>
@@ -155,12 +156,13 @@ function play(s,li,auto){
  const f=el('iframe');f.title=s.t;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
  f.src=yt?`https://www.youtube-nocookie.com/embed/${s.k}?autoplay=${AUTO}&rel=0&playsinline=1&hl=cs`:`https://open.spotify.com/embed/track/${s.k}?theme=0`;
  sc.replaceChildren(...(s.k?[f]:[]));
- $('now').textContent=s.t;const m=$('meta');m.replaceChildren(`${s.a.map(i=>arts[i].n).join(', ')} · ${s.y} · Daniel Vrba: ${roleOf(s)}. `);
+ $('now').textContent=s.t+(s.y<2024?'\u2060*':'');$('foot1').hidden=s.y>2023;const m=$('meta');m.replaceChildren(`${s.a.map(i=>arts[i].n).join(', ')} · ${s.y} · Daniel Vrba: ${roleOf(s)}. `);
  if(s.k){const a=el('a','',yt?'Otevřít na YouTube':'Otevřít na Spotify');a.href=yt?'https://www.youtube.com/watch?v='+s.k:'https://open.spotify.com/track/'+s.k;a.target='_blank';a.rel='noopener';m.append(a)}}
 function fill(first){const a=cur,q=plain(term.trim()),named=!q||a.q.includes(q);
  const part=a.s.filter(s=>hit(s)&&(named||s.q.includes(q))),S=(full?a.s:part).slice().sort((x,y)=>!!y.k-!!x.k||y.v-x.v||y.y-x.y);
  const f=document.createDocumentFragment();let go=null;
- S.forEach(s=>{const li=el('li'),b=el(s.k?'button':'div',s.k?'':'off'),t=el('span');b.append(s.k?el('i','tri'):el('i'));t.append(el('b','',s.t),el('small','',[s.y,roleOf(s),s.k?(s.v>=1000?num(s.v).replace(/ /g,'\u00a0')+'\u00a0zhlédnutí':''):'bez ukázky'].filter(Boolean).join(' · ')));b.append(t);li.append(b);
+ $('foot2').hidden=!S.some(s=>s.y<2024);
+ S.forEach(s=>{const li=el('li'),b=el(s.k?'button':'div',s.k?'':'off'),t=el('span');b.append(s.k?el('i','tri'):el('i'));t.append(el('b','',s.t+(s.y<2024?'\u2060*':'')),el('small','',[s.y,roleOf(s),s.k?(s.v>=1000?num(s.v).replace(/ /g,'\u00a0')+'\u00a0zhlédnutí':''):'bez ukázky'].filter(Boolean).join(' · ')));b.append(t);li.append(b);
   if(s.k){b.onclick=()=>play(s,b);go=go||[s,b]}f.append(li)});
  $('list').replaceChildren(f);$('list').scrollTop=0;
  $('all').hidden=part.length===a.s.length;$('all').textContent=full?'Zobrazit jen vybrané ('+part.length+')':'Zobrazit všechny skladby ('+a.s.length+')';
